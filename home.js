@@ -129,7 +129,7 @@ function setupReasonGenerator() {
   const nextReasonBtn = document.getElementById('next-reason-btn');
   const viewDiscoveredBtn = document.getElementById('view-discovered-btn');
   const resetReasonsBtn = document.getElementById('reset-reasons-btn');
-  
+  0
   const reasonDisplay = document.getElementById('reason-display');
   const reasonNumberBadge = document.getElementById('reason-number-badge');
   const reasonNewBadge = document.getElementById('reason-new-badge');
@@ -680,18 +680,18 @@ function setupMemoryCalendar() {
   const inputCountdownDate = document.getElementById('input-countdown-date');
 
   // Default Dates Setup (stored in localStorage)
-  const defaultMetISO = '2026-10-02'; // October 2, 2025
-  const defaultCountdownISO = '2027-10-02'; // October 2, 2026
+  const defaultMetISO = '2025-10-02'; // October 2, 2025
+  const defaultCountdownISO = '2026-10-02'; // October 2, 2026
   const defaultCountdownTitle = 'Our Next Big Anniversary 💍';
 
   let storedMetDate = localStorage.getItem('couple_met_date');
-  if (!storedMetDate || storedMetDate === '2026-10-2') {
+  if (!storedMetDate || storedMetDate === '2025-11-11') {
     storedMetDate = defaultMetISO;
     localStorage.setItem('couple_met_date', defaultMetISO);
   }
 
   let storedCountdownDate = localStorage.getItem('couple_countdown_date');
-  if (!storedCountdownDate || storedCountdownDate === '2027-10-2') {
+  if (!storedCountdownDate || storedCountdownDate === '2026-12-26') {
     storedCountdownDate = defaultCountdownISO;
     localStorage.setItem('couple_countdown_date', defaultCountdownISO);
   }
@@ -806,7 +806,9 @@ function setupMemoryCalendar() {
     { title: "💬 The Day We First Spoke", subtitle: "That day started our journey.", dateBadge: "September 22nd", tag: "Destiny Day ✨" },
     { title: "💖 Meeting You For The First Time", subtitle: "My heart raced the exact second I saw you", dateBadge: "October 2nd", tag: "Endless Love 🌙" },
     { title: "🍕 You Ordered Pizza For Me", subtitle: "You cared for me just like mom does ❤️", dateBadge: "October 30th", tag: "Pure Care 🍕" },
-    { title: "🍦 Late Night Ice Cream", subtitle: "Sweet cravings and holding your hand under the stars", dateBadge: "Late Night", tag: "Sweet Moments 🌙" }
+    { title: "🍦 Late Night Ice Cream", subtitle: "Sweet cravings and holding your hand under the stars", dateBadge: "Late Night", tag: "Sweet Moments 🌙" },
+    { title: "💍 Your First Salary Gift", subtitle: "Your first salary, a silver bracelet, and a moment I'll treasure forever ❤️", dateBadge: "December 6th", tag: "Priceless Love ✨" }
+
   ];
 
   const specialDatesGrid = document.getElementById('special-dates-grid');
@@ -870,7 +872,15 @@ function setupMemoryCalendar() {
       story: "You ordered pizza for me when I was really hungry. At that moment, I felt how much you care about me. You take care of me and even think about whether I have eaten, just like my mom does. Even though you didn't have much money at that time, you still made sure I had something to eat. That small thing meant a lot to me. ❤️",
       photo: "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop",
       caption: "You take care of me just like mom does 🍕❤️"
-    }
+    },
+    {
+    id: 6,
+    title: "Your First Salary, My Most Precious Bracelet",
+    date: "A Gift Made With Your First Salary",
+    story: "You bought me a beautiful silver bracelet with your very first salary and lovingly placed it on my wrist. It wasn't just a gift; it was a piece of your hard work, love, and first achievement. My hand looked more beautiful wearing it, but what made it truly special was knowing it came from you. I'll cherish that moment forever. ❤️",
+    photo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7FEkOzsyB8rsIgQXpH73SRV_-5mtyJ4OYMc2VvA0epw&s=10",
+    caption: "Your first salary, my forever treasure. ❤️"
+  }
   ];
 
   let coupleMemories = [];
@@ -1076,7 +1086,3 @@ function setupMemoryCalendar() {
     });
   }
 }
-
-
-
-
