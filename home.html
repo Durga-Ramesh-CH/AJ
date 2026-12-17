@@ -42,6 +42,9 @@
             <a href="#calendar-section" class="nav-link text-dark fw-medium px-2">Memory Calendar ✨</a>
           </li>
           <li class="nav-item">
+            <a href="#gallery-section" class="nav-link text-dark fw-medium px-2">Photo Gallery 📸</a>
+          </li>
+          <li class="nav-item">
             <a href="#letter-section" class="nav-link text-dark fw-medium px-2">Secret Letter 💌</a>
           </li>
           <li class="nav-item">
@@ -84,6 +87,9 @@
         </a>
         <a href="#calendar-section" class="btn btn-romantic d-inline-flex align-items-center gap-2">
           <i class="bi bi-calendar-heart-fill"></i> Memory Calendar ✨
+        </a>
+        <a href="#gallery-section" class="btn btn-romantic d-inline-flex align-items-center gap-2">
+          <i class="bi bi-images"></i> Photo Gallery 📸
         </a>
         <a href="#letter-section" class="btn btn-outline-romantic d-inline-flex align-items-center gap-2">
           <i class="bi bi-envelope-heart-fill"></i> Secret Note
@@ -420,6 +426,26 @@
         </div>
       </div>
 
+    </section>
+
+    <!-- ==============================================
+         Section: Photo Gallery with Captions 📸
+         ============================================== -->
+    <section id="gallery-section" class="mb-5">
+      <div class="glass-card p-4 p-md-5 text-center">
+        <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2 mb-2">
+          <i class="bi bi-camera-fill me-1"></i> Our Picture Book
+        </span>
+        <h2 class="serif-font display-6 fw-bold mb-2" style="color: #ff2a5f;">
+          Our Photo Gallery 📸
+        </h2>
+        <p class="text-muted mx-auto mb-4" style="max-width: 620px;">
+          A few special pictures, each with a little caption. Tap the button to see them.
+        </p>
+        <button id="open-gallery-btn" class="btn btn-romantic rounded-pill px-4 py-3 fs-6 shadow">
+          <i class="bi bi-images me-1"></i> Open Photo Gallery 💖
+        </button>
+      </div>
     </section>
 
     <!-- Section 1: The Secret Love Letter -->
@@ -785,6 +811,30 @@
         </div>
         <div class="modal-body p-2 p-md-3">
           <div id="discovered-reasons-list" class="list-group list-group-flush gap-2">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-2">
+          <button type="button" class="btn btn-sm btn-romantic rounded-pill px-4" data-bs-dismiss="modal">
+            Close 💖
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Photo Gallery with Captions -->
+  <div class="modal fade" id="photoGalleryModal" tabindex="-1" aria-labelledby="photoGalleryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+      <div class="modal-content glass-card border-0 p-3 shadow-lg">
+        <div class="modal-header border-0 pb-2">
+          <h5 class="modal-title serif-font fw-bold text-danger mb-0" id="photoGalleryModalLabel">
+            <i class="bi bi-images me-1"></i> Our Photo Gallery
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-2 p-md-3">
+          <div class="row g-4 justify-content-center" id="photo-gallery-grid">
             <!-- Populated dynamically via JS -->
           </div>
         </div>
