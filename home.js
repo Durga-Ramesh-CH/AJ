@@ -72,6 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Our Memory Calendar & Timeline
   setupMemoryCalendar();
 
+  // Photo Gallery with Captions
+  setupPhotoGallery();
+
   // Click-to-spawn-heart everywhere on screen
   setupScreenClickHearts();
 });
@@ -1085,4 +1088,82 @@ function setupMemoryCalendar() {
       }
     });
   }
+}
+
+// ===================================================
+// Photo Gallery with Captions
+// To add a photo: put the image file in the same folder as home.html,
+// then add one line to the list below.
+// ===================================================
+function setupPhotoGallery() {
+  const galleryPhotos = [
+    { src: 'img/teddy.jpeg', caption: "Your new cuddle partner, but remember, I'm the original one. 😘" },
+    { src: 'img/hand.jpeg', caption: "The Reason Behind My First Blush" },
+    { src: 'img/at_starting.jpeg', caption: "My heart followed its own feelings...💖" },
+    { src: 'img/gift.jpeg', caption: "A matching gift for my favourite person...😘" },
+    { src: 'img/hand_cheating.jpeg', caption: "Handwriting skills: Next level. Cheating skills: Professional. 🤣" },
+    { src: 'img/lips.jpeg', caption: "My favourite signature is her lipstick kiss. 💋" },
+    { src: 'img/my_hand.jpeg', caption: "Not just a bracelet, it's her love in my hands.🎁" },
+    { src: 'img/red_hand.jpeg', caption: "Not just beautiful hands, they're my favourite masterpiece.😍" },
+    { src: 'img/rubix cube.jpeg', caption: "The most unexpected gift from my favourite person. ❤️\nShe knows how to surprise my heart." },
+  ];
+
+  const openBtn = document.getElementById('open-gallery-btn');
+  const modalEl = document.getElementById('photoGalleryModal');
+  const grid = document.getElementById('photo-gallery-grid');
+  if (!openBtn || !modalEl || !grid) return;
+
+  const galleryModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+
+  function renderGallery() {
+    grid.innerHTML = '';
+
+    galleryPhotos.forEach(photo => {
+      const col = document.createElement('div');
+      col.className = 'col-12 col-sm-6 col-lg-4';
+
+      const frame = document.createElement('div');
+      frame.className = 'polaroid-frame mx-auto';
+      frame.style.maxWidth = '320px';
+
+      const tape = document.createElement('div');
+      tape.className = 'washi-tape';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'polaroid-img-wrapper';
+      wrap.style.height = '260px';
+
+      const img = document.createElement('img');
+      img.src = photo.src;
+      img.alt = photo.caption;
+      img.addEventListener('error', () => {
+        wrap.innerHTML = '<div class="d-flex align-items-center justify-content-center h-100 text-muted small p-3 text-center">'
+          + 'Could not find <strong class="mx-1"></strong> in the same folder as home.html</div>';
+        wrap.querySelector('strong').textContent = photo.src;
+      });
+      wrap.appendChild(img);
+
+      const cap = document.createElement('div');
+      cap.className = 'polaroid-caption';
+      cap.textContent = photo.caption;
+
+      frame.append(tape, wrap, cap);
+      col.appendChild(frame);
+      grid.appendChild(col);
+    });
+  }
+
+  openBtn.addEventListener('click', () => {
+    renderGallery();
+    galleryModal.show();
+
+    if (typeof confetti === 'function') {
+      confetti({
+        particleCount: 40,
+        spread: 60,
+        origin: { y: 0.7 },
+        colors: ['#ff4b72', '#ffccd5', '#ffffff']
+      });
+    }
+  });
 }
